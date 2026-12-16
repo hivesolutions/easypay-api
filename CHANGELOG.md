@@ -13,6 +13,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+*
+
+### Fixed
+
+*
+
+## [0.3.13] - 2026-12-16
+
+### Changed
+
 * Titles in the steps of the CI workflows
 
 ### Fixed
