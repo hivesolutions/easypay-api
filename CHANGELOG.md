@@ -17,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+*
+
+## [0.3.12] - 2026-12-16
+
+### Fixed
+
 * Payment notifications marking a payment as paid without Easypay confirming it
 * Malformed payment notifications failing with an error instead of being ignored
 
