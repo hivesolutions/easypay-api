@@ -42,7 +42,7 @@ pytest
 ```
 
 - Tests live in `src/easypay/test` (the `testpaths` of `pytest.ini`, where every `.py` file is collected) and are `unittest.TestCase` classes.
-- The CI workflow runs `pytest` on CPython 2.7 and 3.5 up to the latest release and on PyPy 2.7, 3.6, 3.9 and 3.10, so tests must not rely on Python 3 only features such as `unittest.mock`.
+- The CI workflow runs `pytest` on CPython 2.7 and 3.5 up to the latest release and on PyPy 2.7, 3.6, 3.9, 3.10 and 3.11, so tests must not rely on Python 3 only features such as `unittest.mock`.
 - Tests must never reach the real Easypay API nor use real credentials, replace the HTTP methods of the API instance with fakes instead (eg: `api.get = self._get` in `test/payment.py`).
 - Run the tests without the `EASYPAY_*` settings in the environment, as the API classes read them, a set `EASYPAY_PRODUCTION` pointing them at the production endpoints.
 - Never start the scheduler in the tests, and prefer the in memory `API` and `APIv2` unless the shelve storage is the one under test, as `ShelveAPI` and `ShelveAPIv2` create their shelve files in the working directory (ignored by git).
