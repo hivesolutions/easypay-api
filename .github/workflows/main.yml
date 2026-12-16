@@ -16,6 +16,9 @@ jobs:
           "3.10",
           "3.11",
           "3.12",
+          "3.13",
+          "3.14",
+          "3.15",
           latest
         ]
     runs-on: ubuntu-latest
@@ -23,7 +26,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Show Python version
         run: python --version
@@ -43,7 +46,7 @@ jobs:
           pytest
 
       - name: Run setup.py tests
-        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "latest"]'), matrix.python-version) }}
+        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "latest"]'), matrix.python-version) }}
         run: python setup.py test
 
   build-pypy:
@@ -51,13 +54,13 @@ jobs:
     timeout-minutes: 10
     strategy:
       matrix:
-        python-version: [2.7, 3.6, 3.9, "3.10"]
+        python-version: [2.7, 3.6, 3.9, "3.10", "3.11"]
     runs-on: ubuntu-latest
     container: pypy:${{ matrix.python-version }}
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Show PyPy version
         run: pypy --version
@@ -77,5 +80,5 @@ jobs:
           pytest
 
       - name: Run setup.py tests
-        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "latest"]'), matrix.python-version) }}
+        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "latest"]'), matrix.python-version) }}
         run: pypy setup.py test
