@@ -46,7 +46,7 @@ pytest
 - Tests must never reach the real Easypay API nor use real credentials, replace the HTTP methods of the API instance with fakes instead (eg: `api.get = self._get` in `test/payment.py`).
 - Run the tests without the `EASYPAY_*` settings in the environment, as the API classes read them, a set `EASYPAY_PRODUCTION` pointing them at the production endpoints.
 - Never start the scheduler in the tests, and prefer the in memory `API` and `APIv2` unless the shelve storage is the one under test, as `ShelveAPI` and `ShelveAPIv2` create their shelve files in the working directory (ignored by git).
-- `python setup.py test` (`test_suite` is `easypay.test`) runs the same tests, the CI workflow still runs it on Python 3.8 and older and the Deploy Workflow on Python 2.7, recent setuptools no longer have it so use `pytest`.
+- `python setup.py test` (`test_suite` is `easypay.test`) runs the same tests, the CI workflow still runs it on Python 3.8 and older, recent setuptools no longer have it so use `pytest`.
 
 ## Style Guide
 
@@ -127,7 +127,7 @@ To create a new release follow the following steps:
 - Move all the `CHANGELOG.md` Unreleased items that have at least one non empty item into a new section with the new version number and date, and then create new empty sub-sections (Added, Changed and Fixed) for the Unreleased section with a single empty item.
 - Create a commit with the following message `version: $VERSION_NUMBER`.
 - Push the commit.
-- Create a new tag with the value of the new version number `$VERSION_NUMBER` (no `v` prefix) and push it, which runs the Deploy Workflow (`.github/workflows/deploy.yml`) that runs the tests on Python 2.7, builds the source and wheel distributions and uploads them to PyPI as `easypay-api`.
+- Create a new tag with the value of the new version number `$VERSION_NUMBER` (no `v` prefix) and push it, which runs the Deploy Workflow (`.github/workflows/deploy.yml`) that checks the formatting and runs the tests on Python 3.14, builds the source and wheel distributions with `python -m build` and uploads them to PyPI as `easypay-api`.
 - Create a new release on the GitHub repo using the Markdown from the corresponding version entry in `CHANGELOG.md` as the description of the release and the version number as the title. Do not include the title of the release (version and date) in the description.
 
 ## License
