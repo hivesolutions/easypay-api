@@ -144,6 +144,10 @@ class PaymentAPI(object):
         self.del_payment(id)
         self.trigger("canceled", payment)
 
+    def details_payment(self, id):
+        url = self.base_url + "single/%s" % id
+        return self.get(url)
+
     def mark_payment(self, id):
         self.logger.debug("Marking payment (id := %s)" % id)
         payment = self.get_payment(id)
@@ -155,6 +159,29 @@ class PaymentAPI(object):
         self.del_payment(id)
 
     def notify_payment(self, data):
-        type, status = data["type"], data["status"]
-        if type == "capture" and status == "success":
-            self.mark_payment(data["id"])
+        if not isinstance(data, dict):
+            return
+        type, status = data.get("type", None), data.get("status", None)
+        if not type == "capture" or not status == "success":
+            return
+        id = data.get("id", None)
+        if not appier.legacy.is_string(id):
+            return
+
+        # makes sure the payment is one that is pending, before any
+        # request is made to Easypay with its identifier
+        payment = self.get_payment(id)
+        if not payment:
+            self.logger.warning("No payment found for identifier to notify")
+            return
+
+        # the notification is not signed by Easypay, so the payment is
+        # only marked once Easypay itself states that it has been paid
+        details = self.details_payment(id)
+        payment_status = details.get("payment_status", None)
+        if not payment_status == "paid":
+            raise appier.SecurityError(
+                message="Payment not paid in Easypay (status := %s)" % payment_status
+            )
+
+        self.mark_payment(id)
